@@ -1,0 +1,52 @@
+name: Podcast diario
+
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 09:00 UTC = 06:00 en Argentina
+  workflow_dispatch:       # botón para correrlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  episodio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Generar episodio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python main.py
+
+      - name: Subir MP3 a Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(python -c "import json;print(json.load(open('output/meta.json'))['tag'])")
+          FILE=$(python -c "import json;print(json.load(open('output/meta.json'))['filename'])")
+          TITLE=$(python -c "import json;print(json.load(open('output/meta.json'))['title'])")
+          gh release create "$TAG" "output/$FILE" --title "$TITLE" --notes-file output/notes.md
+
+      - name: Actualizar feed
+        run: python publish.py
+
+      - name: Commit del feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git commit -m "Episodio $(date +%F)" || echo "Sin cambios"
+          git pull --rebase
+          git push

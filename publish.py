@@ -4,7 +4,7 @@ from datetime import datetime
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
-from config import PODCAST_TITLE, PODCAST_AUTHOR, PODCAST_DESCRIPTION
+from config import PODCAST_TITLE, PODCAST_AUTHOR, PODCAST_DESCRIPTION, PODCAST_LANGUAGE
 
 MAX_EPISODES = 30
 
@@ -60,7 +60,7 @@ def main():
 <channel>
   <title>{escape(PODCAST_TITLE)}</title>
   <link>{site}</link>
-  <language>es-ar</language>
+  <language>{PODCAST_LANGUAGE}</language>
   <description>{escape(PODCAST_DESCRIPTION)}</description>
   <itunes:author>{escape(PODCAST_AUTHOR)}</itunes:author>
   <itunes:explicit>false</itunes:explicit>

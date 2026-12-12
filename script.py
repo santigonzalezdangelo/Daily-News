@@ -51,17 +51,17 @@ def ask_json(prompt):
 
 A, B = HOSTS["A"]["name"], HOSTS["B"]["name"]
 
-RULES = f"""Sos el guionista de un podcast diario de noticias en español rioplatense (voseo, tono cercano pero informado).
-Conductores:
-- {A} (speaker "A"): lleva el hilo y explica las noticias con claridad.
-- {B} (speaker "B"): hace preguntas, suma contexto, opina con humor moderado y a veces discute.
-Reglas:
-- Usá SOLO la información de la fuente que te paso. No inventes datos, cifras, fechas ni citas. Si falta información, decilo.
-- Mencioná de qué medio sale la noticia.
-- Escribí para ser escuchado: oraciones cortas, nada de listas, markdown, emojis ni URLs.
-- Si la fuente está en inglés, contala en español.
-- Alterná turnos; cada intervención tiene entre 1 y 4 oraciones.
-""" + 'Respondé SOLO con JSON con este formato: {"lineas": [{"speaker": "A", "text": "..."}, {"speaker": "B", "text": "..."}]}'
+RULES = f"""You are the scriptwriter of a daily news podcast in natural, conversational American English.
+Hosts:
+- {A} (speaker "A"): drives the conversation and explains the news clearly.
+- {B} (speaker "B"): asks questions, adds context, gives opinions with light humor and sometimes pushes back.
+Rules:
+- Use ONLY the information in the source provided. Do not invent facts, figures, dates or quotes. If something is unclear, say so.
+- Mention which outlet reported the story.
+- Write for the ear: short sentences, contractions, natural reactions ("Right.", "Wait, really?", "Exactly."), no lists, no markdown, no emojis, no URLs.
+- Write everything in English, even if the source is in Spanish.
+- Alternate turns; each turn is 1 to 4 sentences.
+""" + 'Reply ONLY with JSON in this format: {"lineas": [{"speaker": "A", "text": "..."}, {"speaker": "B", "text": "..."}]}'
 
 
 def _lines(data):
@@ -85,14 +85,14 @@ def select_stories(category, candidates, n):
         f"[{i}] {c['title']} ({c['source']}): {c['summary'][:200]}"
         for i, c in enumerate(candidates)
     )
-    prompt = f"""Sos editor de un podcast de noticias para un oyente argentino.
-Categoría: {category}
-Elegí las {n} noticias más relevantes e interesantes de esta lista. No elijas dos sobre el mismo hecho.
-Preferí noticias con sustancia por sobre rumores o publicidad.
+    prompt = f"""You are the editor of a daily news podcast.
+Category: {category}
+Pick the {n} most relevant and interesting stories from this list. Do not pick two about the same event.
+Prefer substantive news over rumors or promotional content.
 
 {listado}
 
-Respondé SOLO con JSON: {{"elegidas": [índices]}}"""
+Reply ONLY with JSON: {{"elegidas": [indices]}}"""
     try:
         data = ask_json(prompt)
         idx = [int(i) for i in data.get("elegidas", []) if 0 <= int(i) < len(candidates)]
@@ -109,30 +109,30 @@ Respondé SOLO con JSON: {{"elegidas": [índices]}}"""
 
 
 def write_intro(stories, fecha):
-    titulares = "\n".join(f"- {s['title']} (medio: {s['source']}; sección: {s['category']})" for s in stories)
+    titulares = "\n".join(f"- {s['title']} (outlet: {s['source']}; section: {s['category']})" for s in stories)
     prompt = RULES + f"""
 
-Escribí la APERTURA del episodio de hoy, {fecha}. Unas 150 palabras.
-Saludo, presentación de los dos conductores y un adelanto rápido y atractivo de algunos temas (no todos, sin detalles).
-Temas del día:
+Write the OPENING of today's episode, {fecha}. About 150 words.
+Greeting, introduce both hosts and give a quick, catchy preview of some topics (not all, no details).
+Today's topics:
 {titulares}"""
     return _lines(ask_json(prompt))
 
 
 def write_segment(story, i, total, prev_title):
     if prev_title:
-        trans = f'Empezá con una transición natural desde la noticia anterior ("{prev_title}").'
+        trans = f'Start with a natural transition from the previous story ("{prev_title}").'
     else:
-        trans = "Es la primera noticia después de la apertura: entrá directo al tema."
+        trans = "This is the first story right after the opening: go straight into it."
     prompt = RULES + f"""
 
-Escribí el bloque de la noticia {i + 1} de {total}, categoría "{story['category']}". Apuntá a unas {WORDS_PER_STORY} palabras.
+Write the segment for story {i + 1} of {total}, section "{story['category']}". Aim for about {WORDS_PER_STORY} words.
 {trans}
-No saludes ni cierres el programa. Explicá qué pasó, por qué importa y qué puede pasar después, siempre dentro de lo que dice la fuente.
+Do not greet or close the show. Explain what happened, why it matters and what could happen next, always within what the source says.
 
-Título: {story['title']}
-Medio: {story['source']}
-Contenido de la fuente:
+Title: {story['title']}
+Outlet: {story['source']}
+Source content:
 {story['text']}"""
     lines = _lines(ask_json(prompt))
     if not lines:
@@ -144,8 +144,8 @@ def write_outro(stories):
     titulares = "\n".join(f"- {s['title']}" for s in stories)
     prompt = RULES + f"""
 
-Escribí el CIERRE del episodio. Unas 100 palabras.
-Un repaso muy breve de lo más importante del día, una reflexión corta y la despedida hasta mañana.
-Temas que se trataron:
+Write the CLOSING of the episode. About 100 words.
+A very brief recap of the day's highlights, a short reflection and a sign-off until tomorrow.
+Topics covered:
 {titulares}"""
     return _lines(ask_json(prompt))

@@ -4,69 +4,77 @@ from urllib.parse import quote_plus
 # Argentina no tiene horario de verano: UTC-3 fijo
 TZ = timezone(timedelta(hours=-3))
 
-PODCAST_TITLE = "Noticias del día"
+PODCAST_TITLE = "Daily News"
 PODCAST_AUTHOR = "Santiago"
-PODCAST_DESCRIPTION = "Podcast diario generado automáticamente con las noticias de tecnología, ciencia, finanzas y actualidad."
+PODCAST_DESCRIPTION = "An automatically generated daily podcast covering tech, science, finance and world news."
+PODCAST_LANGUAGE = "en-us"
 
 HOSTS = {
-    "A": {"name": "Tomás", "voice": "es-AR-TomasNeural"},
-    "B": {"name": "Elena", "voice": "es-AR-ElenaNeural"},
+    "A": {"name": "Tom", "voice": "en-US-AndrewMultilingualNeural", "gemini_voice": "Charon"},
+    "B": {"name": "Ellen", "voice": "en-US-AvaMultilingualNeural", "gemini_voice": "Aoede"},
 }
 
-WORDS_PER_STORY = 330  # 12 noticias x 330 palabras ≈ 25 min
+WORDS_PER_STORY = 350  # en inglés se habla un poco más rápido (~160 palabras/min)
 
-# Se prueban en orden: si uno no existe o no está en tu capa gratis, pasa al siguiente
+# Modelos para escribir el guion: se prueban en orden
 MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
 
+# Voz: "gemini" (natural, diálogo) con edge-tts como respaldo, o "edge" solo
+TTS_ENGINE = "gemini"
+TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"]
+CHUNK_WORDS = 1200  # ~7-8 min de audio por pedido a Gemini
 
-def gnews(query):
-    """Feed RSS de Google Noticias para una búsqueda, solo del último día."""
-    q = quote_plus(f"{query} when:1d")
-    return f"https://news.google.com/rss/search?q={q}&hl=es-419&gl=AR&ceid=AR:es-419"
+
+def gnews(query, lang="en"):
+    """Feed de Google News del último día. lang='es' busca en la edición argentina."""
+    if lang == "es":
+        params = "hl=es-419&gl=AR&ceid=AR:es-419"
+    else:
+        params = "hl=en-US&gl=US&ceid=US:en"
+    return f"https://news.google.com/rss/search?q={quote_plus(query + ' when:1d')}&{params}"
 
 
 CATEGORIES = [
     {
-        "name": "Tecnología, IA y Android",
+        "name": "Technology, AI and Android",
         "count": 4,
         "feeds": [
-            "https://www.xataka.com/feedburner.xml",
-            "https://www.xatakandroid.com/feedburner.xml",
             "https://www.theverge.com/rss/index.xml",
+            "https://techcrunch.com/feed/",
             "https://www.androidauthority.com/feed/",
             "https://feeds.arstechnica.com/arstechnica/index",
-            gnews("inteligencia artificial"),
+            gnews("artificial intelligence"),
             gnews("Android"),
         ],
     },
     {
-        "name": "Física y matemática",
+        "name": "Physics and mathematics",
         "count": 2,
         "feeds": [
             "https://phys.org/rss-feed/physics-news/",
             "https://phys.org/rss-feed/science-news/mathematics/",
             "https://www.quantamagazine.org/feed/",
-            gnews("física descubrimiento"),
-            gnews("matemática"),
+            gnews("physics breakthrough"),
+            gnews("mathematics discovery"),
         ],
     },
     {
-        "name": "Finanzas",
+        "name": "Finance",
         "count": 2,
         "feeds": [
             "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-            gnews("mercados financieros"),
-            gnews("economía Argentina dólar"),
+            gnews("stock market"),
+            gnews("economía Argentina dólar", lang="es"),
         ],
     },
     {
-        "name": "Actualidad general",
+        "name": "World and general news",
         "count": 4,
         "feeds": [
-            "https://feeds.bbci.co.uk/mundo/rss.xml",
-            "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
-            gnews("guerra"),
-            gnews("famosos"),
+            "https://feeds.bbci.co.uk/news/world/rss.xml",
+            gnews("war"),
+            gnews("celebrities"),
+            gnews("odd news"),
         ],
     },
 ]

@@ -11,9 +11,9 @@ from fetch import fetch_category, fetch_full_text
 from script import select_stories, write_intro, write_segment, write_outro
 from tts import build_episode, duration_seconds
 
-DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
-MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-         "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+DIAS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+MESES = ["January", "February", "March", "April", "May", "June", "July",
+         "August", "September", "October", "November", "December"]
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
     args = parser.parse_args()
 
     now = datetime.now(TZ)
-    fecha = f"{DIAS[now.weekday()]} {now.day} de {MESES[now.month - 1]} de {now.year}"
+    fecha = f"{DIAS[now.weekday()]}, {MESES[now.month - 1]} {now.day}, {now.year}"
     os.makedirs("output", exist_ok=True)
 
     # 1. Noticias
@@ -52,7 +52,7 @@ def main():
     lines += write_outro(stories)
 
     words = sum(len(l["text"].split()) for l in lines)
-    print(f"Guion: {len(lines)} líneas, {words} palabras (~{words // 150} min)")
+    print(f"Guion: {len(lines)} líneas, {words} palabras (~{words // 160} min)")
 
     with open("output/guion.json", "w", encoding="utf-8") as f:
         json.dump(lines, f, ensure_ascii=False, indent=2)
@@ -72,7 +72,7 @@ def main():
     shutil.rmtree(os.path.join("output", "tmp"), ignore_errors=True)
 
     # 4. Metadatos para el feed
-    description = "Noticias de hoy:\n" + "\n".join(
+    description = "Today's stories:\n" + "\n".join(
         f"- {s['title']} ({s['source']}) {s['link']}" for s in stories
     )
     meta = {

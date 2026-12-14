@@ -1,12 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
 <channel>
-  <title>Noticias del día</title>
+  <title>Daily News</title>
   <link>https://santigonzalezdangelo.github.io/Daily-News</link>
-  <language>es-ar</language>
-  <description>Podcast diario generado automáticamente con las noticias de tecnología, ciencia, finanzas y actualidad.</description>
+  <language>en-us</language>
+  <description>An automatically generated daily podcast covering tech, science, finance and world news.</description>
   <itunes:author>Santiago</itunes:author>
   <itunes:explicit>false</itunes:explicit>
+  <item>
+    <title>Daily News – Sunday, December 13, 2026</title>
+    <description>Today's stories:
+- Researchers derailed AI cyberattacks with video games (The Verge) https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games
+- OpenAI’s new water and power numbers are missing the big picture (The Verge) https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures
+- Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers (TechCrunch) https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/
+- I tested the iPhone 18 Pro Max’s 60W charging, and Google’s Pixel looks embarrassingly slow (Android Authority) https://www.androidauthority.com/iphone-18-pro-charging-test-3745183/
+- Scientists capture the first moments of electron motion in liquids (Physics News - Latest Research | Phys.org) https://phys.org/news/2026-12-scientists-capture-moments-electron-motion.html
+- Light can be tied into bright, complex knots (Physics News - Latest Research | Phys.org) https://phys.org/news/2026-12-bright-complex.html
+- Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market (US Top News and Analysis) https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html
+- BP weathered takeover talk. Now investors want to know what it’ll do with its Iran war windfall (US Top News and Analysis) https://www.cnbc.com/2026/12/13/bp-strategy-day-iran-war-buybacks.html
+- Serbia explosion death toll rises to 14 as thousands still displaced (BBC News) https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&amp;at_campaign=rss
+- Canada and India will cut or eliminate most bilateral tariffs, Carney says (BBC News) https://www.bbc.co.uk/news/articles/cqp9deerlrgdo?at_medium=RSS&amp;at_campaign=rss
+- Belgium's prime minister resigns after failed budget negotiations (BBC News) https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&amp;at_campaign=rss
+- Ex-Catalan president renews independence call after returning to Spain from exile (BBC News) https://www.bbc.co.uk/news/articles/cjr4g9q5k1eko?at_medium=RSS&amp;at_campaign=rss</description>
+    <enclosure url="https://github.com/santigonzalezdangelo/Daily-News/releases/download/2026-12-13-2119/podcast-2026-12-13-2119.mp3" length="13873571" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-13-2119</guid>
+    <pubDate>Sun, 13 Dec 2026 21:19:04 -0300</pubDate>
+    <itunes:duration>00:28:54</itunes:duration>
+  </item>
   <item>
     <title>Noticias del día – sábado 12 de diciembre de 2026</title>
     <description>Noticias de hoy:

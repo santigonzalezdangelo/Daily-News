@@ -8,6 +8,26 @@
   <itunes:author>Santiago</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <item>
+    <title>Daily News – Wednesday, December 16, 2026</title>
+    <description>Today's stories:
+- Photoshop and Lightroom will let you disable generative AI (The Verge) https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai
+- Google will let schools switch off AI in Search after $1B FTC settlement (TechCrunch) https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/
+- Allstate finally admits massive tech outage was caused by AI-driven cyberattacks (TechCrunch) https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/
+- Gemini is getting an ‘Agent Understander’ app, and the Pixel 9 isn’t on Google’s list (Android Authority) https://www.androidauthority.com/gemini-agent-understander-app-apk-teardown-3747236/
+- A crystal-based nuclear clock exhibits sustained 30-hour operation (Physics News - Latest Research | Phys.org) https://phys.org/news/2026-12-crystal-based-nuclear-clock-sustained.html
+- Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H - Nature (Nature) https://news.google.com/rss/articles/CBMiX0FVX3lxTE1qdE9aQmczVmNrbmVIZlh2dHBWTWVGS2wzSHlzUTJ0bVhZVl84ZmdUc180YXJKZ2Q4WWhGdm9lNEZwakZ1QkRZeGtJcV9IOV9Jdm1aTVI5cmdXNVdfeHFV?oc=5
+- Homebuilders warn frozen housing market could impact 2027 economy, as sentiment drops to 15-year low (US Top News and Analysis) https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html
+- Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry (US Top News and Analysis) https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html
+- Two UN peacekeepers killed by Israeli artillery in southern Syria, Guterres says (BBC News) https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&amp;at_campaign=rss
+- US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap (BBC News) https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&amp;at_campaign=rss
+- Cuba says it is releasing more than 700 prisoners ahead of Christmas (BBC News) https://www.bbc.co.uk/news/articles/cqvg200n0877o?at_medium=RSS&amp;at_campaign=rss
+- Unrest challenges Lebanese government's pledge to disarm Hezbollah (BBC News) https://www.bbc.co.uk/news/articles/c3rrgyz9gj4qo?at_medium=RSS&amp;at_campaign=rss</description>
+    <enclosure url="https://github.com/santigonzalezdangelo/Daily-News/releases/download/2026-12-16-1612/podcast-2026-12-16-1612.mp3" length="13466896" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-16-1612</guid>
+    <pubDate>Wed, 16 Dec 2026 16:12:39 -0300</pubDate>
+    <itunes:duration>00:28:03</itunes:duration>
+  </item>
+  <item>
     <title>Daily News – Sunday, December 13, 2026</title>
     <description>Today's stories:
 - Researchers derailed AI cyberattacks with video games (The Verge) https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games

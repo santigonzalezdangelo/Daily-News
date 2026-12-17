@@ -8,6 +8,26 @@
   <itunes:author>Santiago</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <item>
+    <title>Daily News – Thursday, December 17, 2026</title>
+    <description>Today's stories:
+- Signal’s Meredith Whittaker warns AI could end private messaging within two years (The Verge) https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption
+- TikTok hit with record $1.6 billion EU fine over ‘addictive’ design (The Verge) https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features
+- Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive (TechCrunch) https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/
+- Galaxy S27 could show special Live Updates for 20 AI agent apps, including Gemini and Claude (Android Authority) https://www.androidauthority.com/one-ui-9-5-beta-3-ai-agent-live-updates-apk-teardown-3695857/
+- New research shows quantum contextuality on large scale (Physics News - Latest Research | Phys.org) https://phys.org/news/2026-12-quantum-contextuality-large-scale.html
+- A crystal-based nuclear clock exhibits sustained 30-hour operation (Physics News - Latest Research | Phys.org) https://phys.org/news/2026-12-crystal-based-nuclear-clock-sustained.html
+- European Central Bank follows Fed with rate hike after surprise UK hold (US Top News and Analysis) https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html
+- Senate passes bill banning Chinese automakers in U.S. until at least 2042 (US Top News and Analysis) https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html
+- Sara Duterte ousted as Philippines vice-president and banned from politics (BBC News) https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&amp;at_campaign=rss
+- TikTok fined €1.9bn and told to stop 'addictive features' (BBC News) https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&amp;at_campaign=rss
+- Nigeria hit by nationwide blackout after power grid collapse (BBC News) https://www.bbc.co.uk/news/articles/cqx2eegnde7zo?at_medium=RSS&amp;at_campaign=rss
+- India and EU sign 'mother of all deals' as Trump reshapes global trade (BBC News) https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&amp;at_campaign=rss</description>
+    <enclosure url="https://github.com/santigonzalezdangelo/Daily-News/releases/download/2026-12-17-1229/podcast-2026-12-17-1229.mp3" length="14375749" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-17-1229</guid>
+    <pubDate>Thu, 17 Dec 2026 12:29:18 -0300</pubDate>
+    <itunes:duration>00:29:56</itunes:duration>
+  </item>
+  <item>
     <title>Daily News – Wednesday, December 16, 2026</title>
     <description>Today's stories:
 - Photoshop and Lightroom will let you disable generative AI (The Verge) https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai

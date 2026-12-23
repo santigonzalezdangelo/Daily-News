@@ -8,6 +8,26 @@
   <itunes:author>Santiago</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <item>
+    <title>Daily News – Wednesday, December 23, 2026</title>
+    <description>Today's stories:
+- Anthropic’s AI models could get better at evading oversight, AI safety researchers warn (The Verge) https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards
+- Inside Lucid’s factory, where luxury EVs and robotaxis are born side by side (TechCrunch) https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber/
+- Android 18: Features, release date, supported devices, and everything else we know (Android Authority) https://www.androidauthority.com/android-18-3747696/
+- Gemini’s new Google Messages integration can search and summarize your texts (Android Authority) https://www.androidauthority.com/google-messages-gemini-connector-search-summarize-3749582/
+- Three time crystals on a chip lock into a shared rhythm (Physics News - Latest Research | Phys.org) https://phys.org/news/2026-12-crystals-chip-rhythm.html
+- First measurement of charm baryon flow offers clues to how quarks bind together as plasma cools (Physics News - Latest Research | Phys.org) https://phys.org/news/2026-12-charm-baryon-clues-quarks-plasma.html
+- Core inflation accelerated to a three-year high, Fed’s preferred measure shows (US Top News and Analysis) https://www.cnbc.com/2026/12/23/pce-inflation-november.html
+- Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker (US Top News and Analysis) https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html
+- Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches (BBC News) https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&amp;at_campaign=rss
+- Serbia's student movement finally agrees choice for PM two months after ousting Vučić (BBC News) https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&amp;at_campaign=rss
+- No immediate plan for further military action in Iran, says Trump after Eisenkot meeting (BBC News) https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&amp;at_campaign=rss
+- SpaceX makes historic double catch of Starship rocket (BBC News) https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&amp;at_campaign=rss</description>
+    <enclosure url="https://github.com/santigonzalezdangelo/Daily-News/releases/download/2026-12-23-1314/podcast-2026-12-23-1314.mp3" length="13168265" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-23-1314</guid>
+    <pubDate>Wed, 23 Dec 2026 13:14:18 -0300</pubDate>
+    <itunes:duration>00:27:25</itunes:duration>
+  </item>
+  <item>
     <title>Daily News – Sunday, December 20, 2026</title>
     <description>Today's stories:
 - OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics (The Verge) https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem
